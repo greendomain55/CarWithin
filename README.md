@@ -1,180 +1,180 @@
-# CarWithin
+# moto骡拉 · NWG150 专版 CarPlay 投屏
 
-[English](README.en.md) · **简体中文** · [官网与车型查询](https://www.carwithin.top/)
+> 把 iPhone 的 CarPlay 投到五羊本田 NWG150 的 7 寸仪表上。
+> 基于开源项目 [xmz28/CarWithin](https://github.com/xmz28/CarWithin) 的作者源码重新裁剪，
+> 只保留一条链路、去掉所有无关车型与功能，并修复了原版「连上十几秒又断十几秒」的毛病。
 
-[![Platform: iOS 16.0+](https://img.shields.io/badge/iOS-16.0%2B-blue)](#下载与安装) [![Status: released](https://img.shields.io/badge/status-released-brightgreen)](#快速开始) [![Release](https://img.shields.io/github/v/release/xmz28/CarWithin?label=release)](https://github.com/xmz28/CarWithin/releases/tag/v1.1.2)
-
-CarWithin 在同一台 iPhone 上启动、显示和触控本机 CarPlay。你可以直接在 iPhone 上用导航、音乐等 CarPlay 应用，也可以把画面送到同一局域网的车机浏览器、平板、电脑、无线 CarLife 车机或兼容的电动车／摩托车仪表。浏览器与 CarLife 接收支持触控回传。
-
-![CarWithin 连接示意图：iPhone 本机显示，也可输出到浏览器、无线 CarLife、兼容仪表或实验性 AirPlay。](docs/images/carwithin-connections-zh.png)
-
-## 下载与安装
-
-**CarWithin 官方下载入口：** 请从本仓库的 [GitHub Releases](https://github.com/xmz28/CarWithin/releases) 或 [项目官网](https://www.carwithin.top/#download) 下载。APK、IPA 和对应源码均以发布页附件为准。
-
-### iPhone / iPad
-
-[下载 iOS 1.1.2（构建 26）](https://github.com/xmz28/CarWithin/releases/tag/v1.1.2)
-
-- 在发布页 Assets 下载 `CarWithin-1.1.2-unsigned.ipa`，用你的侧载工具签名并安装。**覆盖更新时请沿用原来的 Bundle ID 和兼容的签名配置**，以保留 Wi-Fi 预设与车辆记录。
-- 最低要求 iOS/iPadOS 16.0（arm64）；iOS 16.x 上的本机 CarPlay、声音和后台行为尚未全面实测。CarWithin 使用 iOS 私有接口，系统升级后可能需要重新验证兼容性。
-
-### Android
-
-[下载 Android 1.1.2 APK](https://github.com/xmz28/CarWithin/releases/download/android-v1.1.2/CarWithin-Android-1.1.2.apk) · [发布说明](https://github.com/xmz28/CarWithin/releases/tag/android-v1.1.2) · [对应源码](https://github.com/xmz28/CarWithin/releases/download/android-v1.1.2/CarWithin-Android-1.1.2-source.zip) · [Android 安装与仪表兼容说明](android/README.md)
-
-- 最低支持 Android 8.0；同机 CarLife 需要手机具备兼容的车联组件。已安装公开版可在「设置 → 关于 → 检查更新」升级。
-
-## 1.1.2 更新
-
-- 新增五羊本田 NWT150 Pro（2025 款）7 寸仪表实验档。
-- 修复五羊本田 NWG150 循环重连，改善无极 250RR 的拉帧积压与花屏问题，并调整春风 800MT-X 竖屏布局。
-- 新增调试模式，可查看、导出和清理诊断日志。修复艳阳 BMS 辅助读取超时后主数据停更。
-- 以往版本见[版本更新记录](CHANGELOG.md)。
-
-## 三步开始
-
-```mermaid
-flowchart LR
-    A["1. 签名安装 IPA"] --> B["2. 加入 Wi-Fi 并启动 CarPlay"]
-    B --> C{"3. 选择输出目标"}
-    C -->|"只在手机用"| D["本机 CarPlay（触控 / 全屏 / 画中画）"]
-    C -->|"平板 / 电脑 / 车机网页"| E["浏览器（HTTP 9888 / HTTPS 9889）"]
-    C -->|"车机互联"| F["无线 CarLife / CarLink（实验）"]
-    C -->|"两轮仪表"| G["选择车型档位并连仪表热点"]
-```
-
-| 我想…… | 「设置 → 当前输出」选 | 成功标志 | 对应说明 |
-| --- | --- | --- | --- |
-| 只在 iPhone 上用 | 无需切换 | 主界面显示「正在显示 CarPlay」 | [快速开始](#快速开始) |
-| 投到平板、电脑、车机浏览器 | 浏览器 | 网页出画并可触控 | [浏览器的 HTTP、HTTPS 与声音](#浏览器的-httphttps-与声音) |
-| 投到无线 CarLife 车机 | CarLife | 车机出画并可触控 | [其他输出方式](#其他输出方式) |
-| 投到电动车 / 摩托车仪表 | 对应车型档位 | 仪表出画，连接卡片显示正在投屏 | [兼容车型与仪表速查](#兼容车型与仪表速查) |
-
-> 任何模式都要求运行 CarWithin 的 iPhone **先加入一个 Wi-Fi**（无需互联网；仪表投屏通常直接连仪表自身发出的 Wi-Fi 热点）。
-
-## 快速开始
-
-1. **在 iPhone 上用 CarPlay**：打开 CarWithin，在「Wi-Fi 与网络」保存当前 Wi-Fi 名称与密码（开放网络可勾选无密码；多网络可在「Wi-Fi 预设」一键切换），点「启动 CarPlay」。出画后可直接触控或切换全屏。
-2. **用另一台设备浏览器接收**：在「设置 → 当前输出」选「浏览器」，在「输出设置」打开「局域网接收页」。两台设备接入同一 Wi-Fi，启动 CarPlay 后在接收端浏览器访问 App 显示的 HTTP 地址（本机 Safari 也可点「在本机浏览器打开」）。
-3. **后台与锁屏继续运行**：在 iPhone 系统「设置 → 通用 → CarPlay → CarWithin」开启「锁定时允许 CarPlay」。设置首页「后台与画中画」默认在离开 App 时自动开启画中画；也支持通过系统「快捷指令」启停投屏。
-4. **停止共享**：局域网接收页目前没有登录校验，能访问该地址的设备均可观看与触控；请仅在可信网络使用，用完及时停止 CarPlay。
-
-## 浏览器的 HTTP、HTTPS 与声音
-
-| 方式 | 适用场景 | 默认端口 |
-| --- | --- | --- |
-| HTTP | 首次连接、排查网络，或浏览器使用 MSE 兼容播放 | `9888` |
-| HTTPS | 浏览器支持 WebCodecs，希望获得更低画面延迟 | `9889` |
-
-- **配置低延迟 HTTPS**：先在**接收设备**打开 HTTP 接收页，点击「配置 HTTPS」，核对 iPhone 日志中的证书指纹后按页面引导安装并信任本地根证书（iOS 描述文件需在「证书信任设置」开启完全信任，Android 安装为 CA 证书）。需要使用 `sslip.io` 或 `DuckDNS` + 外部 P12 证书时，详见 [HTTPS 地址与证书配置](HTTPS-SETUP.md)。
-- **声音输出**：「由 iPhone 输出」（默认）走手机扬声器或已连接的车机／耳机蓝牙；「随画面传输（Wi-Fi）」在设置切换并重启 CarPlay 后由浏览器播放伴音（若被浏览器拦截自动播放，点网页「开启声音」；通话和 Siri 仍留在 iPhone）。
-- **画面与车辆按钮**：默认「跟随车机」按首个连接浏览器窗口自动匹配分辨率；若车机拉伸、黑屏或卡顿，可在「设置 → 画面」改用固定分辨率、30 FPS 和 H.264，也可按输出单独调整「CarPlay 显示区域」边距。在「设置 → 车辆名称与按钮」可自定义主屏车辆图标（全屏时点该图标可退出）。
-
-## 其他输出方式
-
-- **无线 CarLife**：车机与 iPhone 连同一 Wi-Fi → CarWithin 选 `CarLife`（IP 留空自动发现） → 打开车机 CarLife → 启动本机 CarPlay。支持画面（最高 H.264 1080p@30）与触控，声音走蓝牙。
-- **CarLink（实验）**：适用于在当前 Wi-Fi 开放 ICCOA CarLink 会话的车机，按提示输入车机六位配对码；详见 [CarLink 直连与构建说明](docs/carlink-direct.md)。
-- **AirPlay（实验）**：选择 `AirPlay` 启动并等待画面就绪后，在主界面连接卡片点 AirPlay 图标选择同网接收端（画面有缓冲，操作和声音留在 iPhone；启动重连可能失败，停止后接收端可能保留末帧）。
-- **多品牌 BMS 电池卡片（可选）**：在「设置 → 电池与 BMS」开启并明确选择蓝牙保护板／电量计（默认关闭，严格只读，5 秒无新数据自动隐藏旧值）。卡片显示在本机预览中，也可合成到九号 4.3／5／7 寸与已支持的极核仪表视频流，或显示于实时活动。详见 [ANT BMS 显示说明](docs/ant-bms-display.md) 与 [多品牌 BMS 说明](docs/multibrand-bms.md)。
-
-## 兼容车型与仪表速查
-
-各车型的完整分步连接顺序、端口说明与限制请见 **[各车型仪表连接步骤与实测说明](docs/dashboards/README.md)**。你也可以在「设置 → 车型预设」导入第三方 `.cwprofile` 预设包（详见 [车型预设包规范](docs/vehicle-presets.md) 与 [`Examples/VehiclePresets`](Examples/VehiclePresets)）。
-
-> 标有「实验档」表示尚缺少该档位的实车出画记录，或持续稳定性仍待实车复测。下表与[官网车型查询](https://www.carwithin.top/#compatibility)均由 [`docs/data/vehicles.json`](docs/data/vehicles.json) 同源生成。
-
-<!-- BEGIN VEHICLE_TABLE -->
-| 品牌 / 车型与尺寸 | 状态 | 连接方式与默认 IP | 官方 App 配合 | 最低版本 | 说明与文档 |
-| --- | --- | --- | --- | --- | --- |
-| **九号** · 4.3 寸、5 寸仪表 | 实车验证 | 仪表 Wi-Fi（UDP）+ 可选蓝牙唤醒（IP：5寸 192.168.1.1 / 4.3寸 192.168.169.1） | 蓝牙配对后免官方 App；否则先开 CarWithin 再开九号出行 | `v1.0.9+` | 已验证锁屏更新与离车后自动恢复投屏；4.3／5／7 寸分别保存配对记录，支持合成 BMS 电池卡片。 [连接步骤](docs/dashboards/README.md#九号-43-寸5-寸与-7-寸仪表) |
-| **九号** · 7 寸仪表 | 实车出画 | 仪表 Wi-Fi（KCP/UDP 5012）（IP：192.168.1.1） | 先开 CarWithin，再开九号出行投屏并留后台 | `v1.0.5+` | 单台七寸仪表已确认出画，1.0.11 改善回连，支持合成 BMS 电池卡片；长时间运行仍待实测。 [连接步骤](docs/dashboards/README.md#九号-43-寸5-寸与-7-寸仪表) |
-| **台铃** · 4.3 寸（TL-DASH-V2） | 实车验证 | 仪表 Wi-Fi（PXC JPEG）（IP：192.168.1.1） | 无需（需退出其他投屏 App） | `v1.0.5+` | 480×272 最高 20 FPS，已确认实车出画、锁屏恢复与仪表自动启动。 [连接步骤](docs/dashboards/README.md#台铃-43-寸与-7-寸仪表) |
-| **台铃** · 7 寸仪表 | 实验档 | 仪表 Wi-Fi（PXC）（IP：自动查找 / 192.168.1.1） | 无需（需退出其他投屏 App） | `v1.0.11+` | 1.0.11 新增独立台铃 7 寸实验档，待实车验证。 [连接步骤](docs/dashboards/README.md#台铃-43-寸与-7-寸仪表) |
-| **极核** · AE4 MAX2+ 6.2 寸 | 实车验证 | 仪表 Wi-Fi（独立原版 PXC H.264）（IP：自动查找（可改手动）） | 无需（不出画时可用极核 App 辅助唤醒后划掉） | `v1.0.4+` | 1024×480 最高 25 FPS，已确认实车出画、锁屏继续更新及 BMS 电池卡片合成。 [连接步骤](docs/dashboards/README.md#极核全系仪表) |
-| **极核** · AE6 Pro、AE4i Pro+、AE5i / AE5i Pro（6.2 寸） | 已有适配 | 仪表 Wi-Fi（PXC H.264 2048×968 协商）（IP：自动查找（可改手动）） | 无需（退出极核官方投屏） | `v1.0.10+` | AE6 Pro 支持车把按键透传；1.0.8 修复 AE4i Pro+ 早期断连，1.0.11 修正 AE5i Pro 初始画布。 [按键与协议](docs/zeeho-ae6-handlebar-keys.md) |
-| **极核** · AE2 Pro 5 寸、SE+ 5/5.5 寸 | 实车出画 | 仪表 Wi-Fi（PXC H.264）（IP：自动查找 / 192.168.0.1） | 无需（退出极核官方投屏） | `v1.0.5+` | 已有贡献者单台实车出画反馈；SE+ 支持 1600×770 或 800×480 画布及可选直传实验开关。 [实现范围](docs/zeeho-seplus-experimental.md) |
-| **极核** · AE3 / AE3i 5 寸 | 实验档 | 仪表 Wi-Fi（PXC H.264）（IP：自动查找） | 无需（退出极核官方投屏） | `v1.0.11+` | 1.0.11 新增五寸实验档位，持续运行与锁屏恢复待更多实车测试。 [连接步骤](docs/dashboards/README.md#极核全系仪表) |
-| **凯越** · 800X 硬汉、625X | 实车出画 | 仪表 Wi-Fi（800X 硬汉 H.264 / 625X Yunmo JPEG）（IP：800X硬汉 192.168.13.1 / 625X 192.168.4.1） | 无需（800X 硬汉启动后按仪表 ESC 键进投屏页） | `v1.0.9+` | 800X 硬汉（592×800 竖屏）与 625X（640×480 免扫码）均已有实车出画记录。 [实测记录](docs/凯越仪表实验测试.md) |
-| **凯越** · 450RR 曼岛Ⅱ（原厂 TFT H.264 档） | 实车出画 | 仪表 Wi-Fi（TCP 11111 / 11113）（IP：192.168.13.1） | 无需（需先彻底退出凯越官方 App） | `v1.0.10+` | 640×352 H.264 档已有车主实车出画验证，1.0.10 改善断线自动恢复。 [测试指南](docs/凯越450RR曼岛II-测试与交付.md) |
-| **凯越** · 450 Rally、450R 曼岛一代、800X 旅行版（23/24 款）、450RR 高性能版、650 | 实验档 | ThinkerRide（蓝牙配对 + Wi-Fi）/ EasyConn / Erya（IP：同网段 .1（按档位自动推断）） | 无需（需退出原厂 App；450 Rally/450R 需长按仪表向上键） | `v1.0.8+` | 按不同仪表方案分别保留独立实验档位，待对应年款实车验证。 [适配记录](docs/凯越450RR曼岛一代-适配与试错记录.md) |
-| **本田** · NS150LA、NS150GX（25 款）、NS125LA ABS 5 寸 TFT | 实车出画 | 仪表热点 Wi-Fi（EasyConn / PXC H.264）（IP：NS125LA 192.168.13.1 / 其余同网段 .1（如 192.168.49.1）） | 无需（必须先强退「新大洲本田」App 释放端口） | `v1.0.8+` | 三款均已有贡献者实车出画记录；NS125LA 仅限 ABS 版 5 寸 TFT（CBS 普通液晶屏不支持）。 [适配记录](docs/ns125la-adaptation.md) |
-| **五羊本田** · NWG150 | 实验档 | 仪表热点 Wi-Fi（NWG150- 开头，PXC H.264）（IP：同网段 .1） | 无需（需结束五羊本田 App 投屏） | `v1.0.10+` | 1024×600 源画布。1.1.2 修复通道确认缺失引起的循环重连。 [连接步骤](docs/dashboards/README.md#本田与赛科龙等踏板车型) |
-| **五羊本田** · NWT150 Pro（2025 款）7 寸 | 实验档 | 仪表 Wi-Fi（EasyConn／PXC H.264）（IP：自动查找） | 无需（需结束五羊本田 App 投屏） | `v1.1.2+` | 1024×608 源画布。支持控制确认、时间应答和重连后请求关键帧。 [连接步骤](docs/dashboards/README.md#本田与赛科龙等踏板车型) |
-| **赛科龙** · RT150E（宗申 RT1E 5 寸竖屏 TFT） | 实车出画 | 仪表热点 Wi-Fi（ZS_xxxx，PXC 480×720 竖屏）（IP：同网段 .1 / mDNS 自动发现） | 无需（需强退赛科龙 App，仪表停在二维码页约 10 秒） | `v1.0.8+` | 1.0.8 新增 480×720@24 竖屏档位，贡献者已确认出画。 [连接步骤](docs/dashboards/README.md#本田与赛科龙等踏板车型) |
-| **张雪** · 820R（已有适配）、500RR 25/26 款（实验） | 已有适配 | 仪表热点 Wi-Fi（820R EYLink TCP 11111/11113）（IP：820R 192.168.43.1 / 500RR 192.168.13.1 或 21.1） | 无需（加入 iteAP 热点后直接启动） | `v1.0.10+` | 1.0.10 新增 820R 档位（贡献者实车适配）；500RR 25/26 款仍为实验预设。 [协议说明](docs/ZXMOTO-EYLINK-PROTOCOL.md) |
-| **春风** · 5 寸、6.2 寸仪表 | 已有适配 | 仪表 Wi-Fi（独立 PXC TCP 10920–10922 + 10930 探测）（IP：同网段 .1（失败请填真实 IP）） | 无需（退出春风官方投屏） | `v1.0.5+` | 支持按仪表尺寸协商、断线重试与超时后自动启动；不同车型固件仍需逐台核验。 [连接步骤](docs/dashboards/README.md#春风-5-寸62-寸与-800mt-x) |
-| **春风** · 800MT-X（竖屏）、700MT-ADV、800MT、675SRR、500SR | 实验档 | 仪表 Wi-Fi（EasyConn / PXC H.264）（IP：800MT-X 192.168.49.1 / 其余 mDNS 或 .1） | 无需（彻底退出春风 App；800MT-X 支持在设置页扫仪表二维码导 Wi-Fi） | `v1.1.0+` | 800MT-X 在 1.1.2 调整为 672×1104 源画布，并按仪表协商尺寸输出。675SRR 部分固件受 Wi-Fi Direct 限制。 [800MT-X 说明](docs/cfmoto-800mtx-adaptation.md) |
-| **钱江** · 26 款赛 600RS 竞技版（已出画），SRT550、赛 450 / 骁 650（实验） | 实车出画 | 仪表 Wi-Fi（EasyConn / PXC H.264）（IP：mDNS 自动发现 / 同网段 .1） | 无需（退出钱江原厂互联 App） | `v1.0.8+` | 26 款赛 600RS 竞技版为非实验档位；SRT550 与赛 450 / 骁 650 仍标实验档待实车验证。 [连接步骤](docs/dashboards/README.md#其他跨骑与拉力车型实验档) |
-| **豪爵** · UFR150 VVL | 实验档 | 仪表 Wi-Fi（PXC H.264 800×384）（IP：mDNS 自动发现 / 同网段 .1） | 无需（退出原厂互联 App） | `v1.0.10+` | 1.0.10 通过手机兼容性检查（原作者曾实车投出 800×384），持续导航与恢复待长测。 [适配记录](docs/ufr150vvl-adaptation.md) |
-| **无极** · 250RR、DS800X、SR150C | 实验档 | 仪表 Wi-Fi（EasyConn / PXC H.264）（IP：自动查找 / 同网段 .1） | 无需（250RR 在仪表互联页选苹果模式） | `v1.1.0+` | 250RR 已有实车出画反馈，1.1.2 调整拉帧积压及重复送帧。 [连接步骤](docs/dashboards/README.md#其他跨骑与拉力车型实验档) |
-| **贝纳利** · 552X（24 / 24测试2 / 25 / 26 款）、TRK 502/702/702X | 实验档 | 仪表 Wi-Fi（EasyConn / Legacy PXC H.264）（IP：552X 192.168.0.1 / TRK 同网段 .1） | 无需（退出原厂互联 App） | `v1.0.11+` | 1.0.11 修正 552X 24 款通用档初始画布，另提供 EasyConn legacy 档位供对照测试。 [552X 说明](docs/benelli-552x.md) |
-| **升仕 / 莫里尼** · 升仕 150D、368E、368G、703RR；莫里尼 X-Cape 1200 | 实验档 | 仪表 Wi-Fi（升仕 EasyConn H.264 / 莫里尼 Yunmo JPEG）（IP：150D 192.168.13.1 / 莫里尼 192.168.4.1 / 其余 .1） | 无需（结束原厂投屏 App） | `v1.0.11+` | 1.0.11 新增升仕 150D 实验档；各车型及车把控制仍待实车验证。 [连接步骤](docs/dashboards/README.md#其他跨骑与拉力车型实验档) |
-| **首驱** · 4.3 寸、5 寸（H.264 / JPEG）、6.2 寸 | 实验档 | 仪表热点 Wi-Fi（DIRECT-WJMT_ / SQ_，TCP 10710/10920）（IP：同网段 .1（失败填写真实 IP）） | 无需 | `v1.0.9+` | 480×208 曾有单台出画反馈；5 寸提供 H.264 与 JPEG 双实验档，1.0.11 改善断线处理，持续稳定性待复测。 [协议与说明](docs/首驱仪表适配-20261127.md) |
-| **外部预设** · 第三方 .cwprofile 车型预设包 | 可扩展 | 复用内置引擎或声明式 TCP/UDP 协议模板（IP：由预设包声明） | 依具体车型预设而定 | `v1.1.1+` | 在「设置 → 车型预设」从文件、GitHub 链接或二维码导入，无需重编译 App，已在九号 5 寸实车验证声明式出画。 [预设包规范](docs/vehicle-presets.md) |
-<!-- END VEHICLE_TABLE -->
-
-## 常见问题与检查更新
-
-- **一直停在「正在连接 CarPlay」**：等待约 5 秒后会出现提示；检查所连 Wi-Fi 与保存的名称密码是否一致，可开关一次 iPhone Wi-Fi 后重试。若提示本地网络权限，到系统「设置 → 隐私与安全性 → 本地网络」开启 CarWithin。
-- **网页打不开或连接后黑屏**：确认 CarPlay 已启动且「局域网接收页」已开启，两台设备同网互访，先试 HTTP 地址；黑屏或卡顿时在「设置 → 画面」改用 H.264、固定较低分辨率和 30 FPS，或更换浏览器（出现硬解码器资源不足时重启浏览器）。
-- **网页有画面没声音**：确认已在「设置 → 声音」选「随画面传输（Wi-Fi）」并重启了 CarPlay，点网页上的「开启声音」并检查接收端音量。
-- **仪表不出画面**：确认 iPhone 已连仪表热点、选对车型档位、仪表处于互联页且未被原厂或其他投屏 App 抢占端口；按 [分车型连接步骤](docs/dashboards/README.md) 的启动顺序重试，自动查找失败时在「输出设置」填写仪表真实 IP。
-- **提示 `绑定 …:5012 失败：Address already in use (errno 48)`**：手机本地端口被占用。停止 CarWithin，彻底退出九号出行投屏导航及其他投屏 App，再按「先启动 CarWithin、后开官方 App」重试。
-- **检查更新与反馈问题**：「设置 → 关于 → 检查更新」支持查看更新、下载校验 IPA 并通过系统分享交给签名工具覆盖安装（App 前台空闲每 24 小时自动检查，CarPlay 运行期间自动延后）。反馈可通过「设置 → 反馈与建议」填写[问卷星问卷](https://v.wjx.cn/vm/e5IX6eZ.aspx)或提交 [GitHub Issues](https://github.com/xmz28/CarWithin/issues)，请附设备型号、系统版本、输出方式与「诊断与实验 → 日志」相关片段（提交前自行遮挡无关个人信息）。
-
-## 工作原理、贡献者与许可
-
-iPhone 通过虚拟配件与本机接收端建立 CarPlay 会话，CarWithin 接收 iOS 生成的音视频并将触控与按键回传系统；网页输出通过 WebSocket 推送 fMP4（MSE）或裸帧（WebCodecs）。源码编译与调试详见 [SOURCE-BUILD.md](SOURCE-BUILD.md)。
-
-CarWithin 基于 `tds-car-kit`，完整组合程序按 **AGPL-3.0-only** 分发；原有 GPL-3.0-or-later 代码及第三方组件保留各自许可，详见 [LICENSE](LICENSE) 与 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。CarLife 实现移植自 [OpenXPlay-Stream](https://github.com/OpenXPlay/OpenXPlay-Stream)（AGPL-3.0-only），协议实现参考了 [PlayPort](https://github.com/youcci/playport)、[DiPlay](https://github.com/shihabal3amri/DiPlay) 与 [xcertplay](https://github.com/shilapi/xcertplay)，并使用 MIT 许可的 [BigInt](https://github.com/attaswift/BigInt)。CarWithin 与 Apple 无官方关联。
-
-「关于 → 赞赏与支持」可查看赞赏与开发测试贡献名单（赞赏完全自愿，不影响功能、更新或适配安排）：
-
-<details>
-<summary>展开查看开发与测试贡献者鸣谢</summary>
-
-开发与测试贡献：[yiquchangge1](https://github.com/yiquchangge1)（SE+）、[武汉 / yuliang-shuji](https://github.com/yuliang-shuji)（AE2 Pro）、[Boos4721](https://github.com/Boos4721)（多品牌 BMS、卡片布局、电岭和小哈）、[扫毒单位 / SDDW007](https://github.com/SDDW007)（春风）、[ranchen-love](https://github.com/ranchen-love)（春风 5 寸）、[飞扬大大 / F31C-73BD](https://github.com/F31C-73BD)（极核 AE4i Pro+）。
-
-[ZaNgVVB](https://github.com/ZaNgVVB)（九号 4.3 寸蓝牙配对与自动唤醒适配）、[Margele](https://github.com/Margele)（九号本机车辆配对与自动导航的原始实现）、[chang797](https://github.com/chang797)（九号 4.3 寸心跳、失联停发、低延迟发帧、首帧重试、ANT 通道与实时帧兼容、重连及车辆蓝牙快捷指令）、[idkdnsnsjs](https://github.com/idkdnsnsjs)（自定义 CarPlay 显示区域）、[windinvade](https://github.com/windinvade)（张雪 500RR 25／26 款实验预设）、[ajian862813451](https://github.com/ajian862813451)（ANT BMS 容量显示与极核实车测试）、[yin8086](https://github.com/yin8086)（本田 NS150LA 适配与实车测试）、[gan-jibamao](https://github.com/gan-jibamao)（本田 NS125LA iOS 适配与实车测试）、[zs1211](https://github.com/zs1211)（本田 NS125LA 协议资料）、[DavidPisces](https://github.com/DavidPisces)（画中画关闭后重开与恢复修复）、圖圖🚗📱（首驱仪表适配与实车测试）。
-
-[lnuygah](https://github.com/lnuygah)（本田 NS150GX（25 款）适配与实车测试）、[CoolTian20](https://github.com/CoolTian20)（赛科龙 RT150E 竖屏档位）、[shado1111w](https://github.com/shado1111w)（极核 AE5i Pro 6.2 寸档位）、[xxjtong](https://github.com/xxjtong)（凯越 800X 硬汉仪表适配源码与实车测试）、[qwer2y](https://github.com/qwer2y)（凯越 450RR 曼岛Ⅱ H.264 适配、断线恢复与实车测试）、[jm9h5z47tm-dev](https://github.com/jm9h5z47tm-dev)（极核 AE4i Pro+ 握手修复与 AE6 Pro 车把按键实测）。
-
-Leon（提供 10 个实验仪表档位的适配源码）、[XiAn-JackMa](https://github.com/XiAn-JackMa)（车把音量键映射、自动拨回与春风 150SCF 实测）、[JerryFake](https://github.com/JerryFake)（张雪 820R 仪表适配与实车测试）、[nfx3636245877-dotcom](https://github.com/nfx3636245877-dotcom)（BMS 后台卡片渲染、ANT 回前台重连与实车反馈）。
-
-[kanen321](https://github.com/kanen321)（春风 800MT-X 仪表适配、双通道保活与竖屏画幅）、[silas-zones](https://github.com/silas-zones)（无极 250RR 仪表适配及实车测试图案验证）、[FANpingan](https://github.com/FANpingan)（Android 荣耀 CarLife 转换盒连接修复）。
-
-[Yont502](https://github.com/Yont502)（极核 AE3／AE3i 五寸档位与协议验证）、[zhanxin-xu](https://github.com/zhanxin-xu)（Android 凯越 450RR 曼岛一代、亿连蓝牙和高德完整地图适配）、[lzmdps](https://github.com/lzmdps)（Android OPPO Car+ 的高德完整地图适配）、[zzw757026112-oss](https://github.com/zzw757026112-oss)（CarWithinPro 的 iOS 16 启动时序修复参考）。
-
-</details>
-
-## 作者与支持
-
-### ☕ 请我喝杯咖啡
-
-CarWithin 最初是我出于兴趣做的小工具。感谢大家分享自己的使用体验，帮我发现了不少设备兼容和投屏问题。如果它对你有帮助，欢迎请我喝杯咖啡，支持后续的开发、测试和维护。
-
-| 支付宝收款码 | 微信赞赏码 | 抖音关注码 |
-| :---: | :---: | :---: |
-| <img src="docs/support/alipay.png" alt="支付宝收款码" width="200"> | <img src="docs/support/wechat.png" alt="微信赞赏码" width="200"> | <img src="docs/support/douyin.png" alt="抖音关注码" width="200"> |
-| [打开支付宝链接](https://qr.alipay.com/fkx16608y1puemmltuocze0) | [查看微信赞赏码大图](docs/support/wechat.png) | [关注作者（抖音）](https://v.douyin.com/x64M2NbYj0A/) |
-
-赞赏完全自愿，下载、使用和更新照常。点个 Star、分享项目或反馈问题，也都是支持。
-
-[关注作者（抖音）](https://v.douyin.com/x64M2NbYj0A/)
-
-Copyright © 2026 xmz28
+![LICENSE](https://img.shields.io/badge/license-AGPL--3.0-blue)
+![iOS](https://img.shields.io/badge/iOS-16.0%2B-lightgrey)
 
 ---
 
-## Star 趋势
+## 一、这个项目是怎么来的
 
-感谢每一位点亮 ⭐ Star 的车友与开发者！
+我的车是五羊本田 NWG150，仪表是一块 7 寸 TFT 屏，官方支持「手机投屏」，
+但只能用官方 App，体验一般。后来发现了开源项目 **CarWithin**：
+它在同一台 iPhone 上启动一个「虚拟 CarPlay 车机」，让 iOS 把 CarPlay 界面渲染出来，
+再把画面编码成 H.264 发给真正的车机屏幕。
 
-<a href="https://www.star-history.com/?repos=xmz28%2FCarWithin&amp;type=date&amp;legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=xmz28/CarWithin&amp;type=Date&amp;theme=dark&amp;legend=top-left">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=xmz28/CarWithin&amp;type=Date&amp;legend=top-left">
-    <img alt="CarWithin Star History Chart" src="https://api.star-history.com/svg?repos=xmz28/CarWithin&amp;type=Date&amp;legend=top-left" width="100%">
-  </picture>
-</a>
+社区里已经有人做过五羊本田的适配分支（gcjer/CarWithin-wuyang），我也先用过一段时间。
+但它有两个问题让我决定自己重做：
+
+1. **功能太杂**：九号、极核、台铃、春风、凯越、无极、钱江、升仕、雅迪、云马、首驱……
+   十几个品牌的车机模型全塞在一个界面里，我要的只是 NWG150。
+2. **断连**：连上十几秒就断，断十几秒又连上，反反复复——这是最影响使用的问题。
+
+于是我从**作者原版 CarWithin 源码**重新搭了一个干净项目。需要说明的是，**我做的工作主要是两件事**：
+
+1. **裁剪**：只保留 PXC/本田这一条链路，把其他车型和无关功能全部移除；
+2. **UI 优化**：把原来塞满品牌选项和调试开关的界面重写成一屏可用的操作面板。
+
+CarPlay 会话、PXC 协议、编解码这些核心实现都来自原作者（以及社区分支的经验），我没有重写协议层。
+断连问题是在裁剪过程中暴露出来的——去掉其他车型的干扰逻辑后，三个直接原因才能被定位并修掉。
+这就是 moto骡拉。
+
+---
+
+## 二、为什么原版会断：多车型适配的代价
+
+回过头看，原版 CarWithin 断连的**结构性根源**在于：它想同时适配十几种不同品牌的车机。
+
+- **模块多且逻辑互相冲突**：每种车机都有自己的握手流程、空闲策略、重连节奏。
+  这些分支代码挤在同一条共享链路里（`PxcConnection` / `CfmotoOutput`），
+  某个车型需要的「激进重连」「短超时」会被带到别的车型上——NWG150 就被 10 秒空闲超时
+  和快速重连循环反复切断。
+- **UI 与结构混乱**：设置页塞满了几十个品牌选项和调试开关，很难判断当前到底走哪条链路，
+  出问题时也难以定位是协议层还是配置层。
+- **问题被「多车型」掩盖**：同一个断连现象在别的车型上可能表现不同，导致根因迟迟没人收敛。
+
+从产品结构上说，正确的做法应该是：**第一步选车型**，进入该车型自己的模块
+（独立的链路、参数、状态和 UI），而不是把 Wi-Fi 连接放在最前面、把车型选择藏在后面。
+原版正好相反——打开 App 先看到 Wi-Fi 输入，车型在后面某个菜单里，
+用户根本不知道当前走的是哪条链路，出了问题也分不清是配置错还是协议错。
+这也是「界面里全是选项、却说不清在干什么」的根源。
+
+本项目相当于**只保留一个车型模块**：没有车型选择步骤，打开即进入 NWG150，
+不存在选错车型、也不存在不同车型链路互相串扰。
+
+所以专版化不只是「删功能」：**把其他车型拿掉之后，共享链路里互相干扰的分支被清空，
+断连的三个直接原因才暴露出来并被逐个修掉**（见下一节）。
+
+## 三、三个「CarPlay」到底是怎么回事
+
+很多人会混淆三件事，这里按实际链路说清楚：
+
+| 层 | 是什么 | 谁提供 |
+|---|---|---|
+| **CarPlay 会话** | iPhone 认为连上了一台车机，把 CarPlay 界面渲染成视频流 | iOS 私有协议：iAP2 虚拟配件 + AirPlay 式 RTSP 会话 |
+| **手机镜像** | 把 iPhone 屏幕原样投出去（跟着手机前台 App 走、会旋转、会冻） | AirPlay 屏幕镜像 |
+| **仪表投屏（PXC/EasyConn）** | 车机屏幕接收 H.264 并显示，触摸回传 | 五羊本田车机的私有 TCP 协议 |
+
+关键点：**仪表只认 PXC/EasyConn 协议，不认普通 AirPlay 镜像**。
+所以正确的做法不是「镜像手机屏幕」，而是：
+
+```
+iPhone 本机 CarPlay（iAP2 虚拟配件 → RTSP → H.264 视频）
+  → App 解码、缩放、重新编码
+  → PXC 协议发给仪表（手机监听 10920/10921/10922，向仪表 10930 探测）
+  → 仪表逐帧「拉」H.264，触摸经 10922 回传
+```
+
+这也解释了为什么手机上的高德导航不会自动出现在仪表上：
+**CarPlay 显示的是它自己的 App 实例**，要在 CarPlay 里打开「高德地图」，
+而不是在手机上打开。
+
+---
+
+## 四、断连根因（「连上十几秒又断十几秒」）
+
+翻原版代码后找到三个原因，全部修复：
+
+### 1. 空闲被判死
+
+`PxcConnection.waitForH264Request` 原本写死 **10 秒**收不到仪表拉帧请求就抛超时，
+上层 `CfmotoOutput` 收到任何错误就销毁整条链路重连。
+但仪表拉帧是**间歇性**的（静止画面、编码恢复时都会暂停），于是：
+连上 → 十几秒没拉帧 → 超时 → 重连 → 循环。
+
+**修复**：空闲窗口放宽到 60 秒且只续期不判死，只有链路真实失败才抛错。
+
+### 2. 视频 socket 一旦断掉就永远接不回来
+
+仪表偶尔会主动重连 10920。原版 `accept()` 里 `video == nil` 才接受新连接，
+旧 socket 死亡后指针没清空，**新连接全部被拒**，后续拉帧永远等不到 → 10 秒超时 → 重连。
+
+**修复**：增加 `videoAlive` 状态，旧 socket 死亡后允许新连接替换。
+
+### 3. 空闲被当成故障
+
+上层重连策略把「暂时没帧」也当成断开，触发 1.5/3/5 秒的快速重连循环。
+
+**修复**：只有 socket 断开、握手失败、发送失败才重连；空闲只是等待。
+
+---
+
+## 五、裁剪与 UI 优化（本项目的实际改动）
+
+在作者原版源码基础上，我只做了两类改动：**裁剪**和**UI 优化**。
+协议核心（PXC、RTSP 会话、H.264 编解码、ScreenStream）保持原样。
+
+**裁剪：**
+
+- **只保留一条链路**：iPhone CarPlay → CfmotoOutput → PxcConnection → NWG150
+- **删除全部无关车型**：九号 / 极核 / 台铃 / 春风多品牌 / 凯越 / 无极 / 钱江 / 升仕 /
+  雅迪 / 云马 / 首驱 / ZXMOTO 等
+- **删除无关功能**：浏览器投屏页、CarLife、AirPlay、CarLink、蓝牙配网、BMS 电池卡片、
+  Wi-Fi 预设管理、捐赠、支持者名单、更新检查、画中画、车机自动启动探测
+
+**UI 优化：**
+
+- 主界面重写为一屏：CarPlay 虚拟屏幕 → 启动按钮 → 画面尺寸（一行）
+- Wi-Fi 设置收进右上角弹窗：名称/密码/信道、自动开始开关、Wi-Fi 状态与仪表地址
+- 手机端 CarPlay 预览区兼作触控板（仪表不是触摸屏）
+- 新图标、标题栏对齐、默认车机热点预填等细节打磨
+
+---
+
+## 六、界面迭代（按实车反馈一路改过来）
+
+| 版本 | 改动 |
+|---|---|
+| v1.0 | 干净版：一屏界面、断连三修复 |
+| v1.1 | 新图标（深色底 + 青色投屏屏 + NWG150 字样） |
+| v1.2 | 手机端 CarPlay 预览 + 触控（仪表不是触摸屏，用手机当触控板） |
+| v1.3 | 横屏修复：仪表实际要求 1024×608，CarPlay 改为按仪表尺寸渲染并记忆 |
+| v1.4 | Wi-Fi 设置收进右上角弹窗；Wi-Fi 连上自动开始投屏 |
+| v1.5 | 主界面重排（预览 / 启动 / 尺寸一行）；设置页加状态显示 |
+| v1.6 | CarPlay 配件名改为 moto骡拉 |
+| v1.7 | 车机名保持 NWG150，车机按钮 App 名/图标用 moto骡拉 |
+| v1.8 | 标题栏对齐、画面尺寸同行同字体 |
+| v1.9 | 删除说明行 |
+| v2.0 | 删除状态行 |
+| v2.1 | 内置默认热点 `DIRECT-go-NWG150-785CF4` / `12345678` |
+
+---
+
+## 七、如何构建
+
+- 需要 macOS + Xcode（iOS 16+）
+- 工程由 `Tools/generate_project.py` 动态生成（扫描 `App/*.swift`），
+  增删源文件不需要手工改 Xcode 工程
+- 构建产物是**未签名 IPA**，需要自备签名工具侧载安装
+- 也可以用 GitHub Actions 之类的 macOS CI 自动构建（仓库内已带 workflow）
+
+---
+
+## 八、已知限制
+
+- **横屏**：NWG150 仪表协议要求 1024×608 横屏，CarPlay 按这个尺寸渲染；
+  想竖屏需要车机固件本身支持
+- **仪表不是触摸屏**：用手机上的 CarPlay 预览区当触控板
+- **iOS 会缓存 CarPlay 名称**：改名后需要在「设置 → 通用 → CarPlay」里忽略旧车重连一次
+- **自动开始需要 App 在前台**：iOS 不允许后台发起 CarPlay 会话
+
+---
+
+## 九、许可与致谢
+
+- 本项目基于 [xmz28/CarWithin](https://github.com/xmz28/CarWithin)（AGPL-3.0）二次开发
+- 感谢原作者的协议实现与社区的分支经验
+- 按 AGPL-3.0 发布，详见 [LICENSE](LICENSE)

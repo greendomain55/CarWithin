@@ -16,6 +16,8 @@ final class ChoiceMenu: UIControl {
     private var disabledItems = Set<Int>()
     private let button = UIButton(type: .system)
     var selectedSegmentIndex: Int = 0 { didSet { refresh() } }
+    /// 自定义标题字体（例如小号细体）。
+    var titleFont: UIFont? { didSet { refresh() } }
     /// Position pickers can reapply the selected corner after a free drag.
     var reappliesSelection = false
     var numberOfSegments: Int { items.count }
@@ -86,7 +88,13 @@ final class ChoiceMenu: UIControl {
     }
 
     private func refresh() {
-        button.configuration?.title = selectedTitle
+        if let titleFont {
+            var attributed = AttributedString(selectedTitle)
+            attributed.font = titleFont
+            button.configuration?.attributedTitle = attributed
+        } else {
+            button.configuration?.title = selectedTitle
+        }
         func action(_ index: Int) -> UIAction {
             UIAction(title: items[index], attributes: disabledItems.contains(index) ? .disabled : [],
                      state: index == selectedSegmentIndex ? .on : .off) { [weak self] _ in

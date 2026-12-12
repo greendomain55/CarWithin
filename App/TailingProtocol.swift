@@ -24,31 +24,17 @@ enum TailingProtocol {
         return data
     }
 
-    static func readControl(maximumLength: UInt32 = 65_536, requiresXORTag: Bool = true,
-                            _ read: (Int) throws -> Data) throws -> Control {
+    static func readControl(_ read: (Int) throws -> Data) throws -> Control {
         let head = try read(16)
         guard head.count == 16 else { throw TailingError.protocolFailure(CWL("控制头截断")) }
         let command = head.uint32LE(0), length = Int(head.uint32LE(4))
-        guard (16...Int(maximumLength)).contains(length),
-              !requiresXORTag || head.uint32LE(8) == command ^ UInt32(length) else {
+        guard (16...65_536).contains(length), head.uint32LE(8) == command ^ UInt32(length) else {
             throw TailingError.protocolFailure(CWL("控制帧长度或异或校验错误"))
         }
         // iOS 样本第 4 字段存在非零值；保存并在回复时回显，不将其强制视为零。
         let payload = try read(length - 16)
         guard payload.count == length - 16 else { throw TailingError.protocolFailure(CWL("控制载荷截断")) }
         return Control(command: command, identifier: head.uint32LE(12), payload: payload)
-    }
-
-    /// MotoPlay waits for an empty, identifier-preserving ack for these notifications.
-    /// Commands that require a response body retain their dedicated handlers.
-    static func zeehoExtensionReply(to request: Control, profile: TailingDisplayProfile) throws -> Data? {
-        guard profile == .zeehoSEPlus || (profile == .zeehoAE4i && request.command == 0x103b0) else { return nil }
-        switch request.command {
-        case 0x103b0, 0x103a0, 0x10470, 0x104a0, 0x10020:
-            return try control(request.command + 1, identifier: request.identifier)
-        default:
-            return nil
-        }
     }
 
     static func auxiliary(_ command: UInt16, token: UInt32 = 0, payload: Data = Data()) throws -> Data {
