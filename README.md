@@ -7,6 +7,10 @@
 ![LICENSE](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![iOS](https://img.shields.io/badge/iOS-16.0%2B-lightgrey)
 
+> **NWT150 分支 v2.2（build 2）**：基于 NWG150 专版 v2.1。打开后的标题改为 `NWT150`，
+> 首次安装的默认热点为 `NWF150-3a0cf1`，密码为 `70a15a82c7`。升级时自动迁移旧版出厂默认值，
+> 自定义热点配置不变。原 `nwg150` 分支不受影响。
+
 ---
 
 ## 一、这个项目是怎么来的
@@ -150,6 +154,7 @@ iPhone 本机 CarPlay（iAP2 虚拟配件 → RTSP → H.264 视频）
 | v1.9 | 删除说明行 |
 | v2.0 | 删除状态行 |
 | v2.1 | 内置默认热点 `DIRECT-go-NWG150-785CF4` / `12345678` |
+| v2.2 (NWT150 分支) | 标题改为 NWT150；默认热点改为 `NWF150-3a0cf1` / `70a15a82c7`；版本 2.2 (2) |
 
 ---
 

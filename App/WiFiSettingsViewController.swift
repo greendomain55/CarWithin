@@ -7,9 +7,12 @@ import Network
 final class WiFiSettingsViewController: UIViewController, UITextFieldDelegate {
     var onSaved: (() -> Void)?
 
-    /// 五羊本田 NWG150 车机热点默认值。
-    static let defaultSSID = "DIRECT-go-NWG150-785CF4"
-    static let defaultPassword = "12345678"
+    /// NWT150 车机热点默认值。
+    static let defaultSSID = "NWF150-3a0cf1"
+    static let defaultPassword = "70a15a82c7"
+    /// 仅用于升级时识别仍在使用 NWG150 分支出厂默认值的安装。
+    static let legacyDefaultSSID = "DIRECT-go-NWG150-785CF4"
+    static let legacyDefaultPassword = "12345678"
 
     private let ssidField = UITextField()
     private let passwordField = UITextField()

@@ -39,7 +39,7 @@ final class NWG150ViewController: UIViewController, UITextFieldDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "NWG150"
+        title = "NWT150"
         view.backgroundColor = .systemBackground
         navigationController?.navigationBar.prefersLargeTitles = false
         let wifiButton = UIButton(type: .system)
@@ -196,8 +196,23 @@ final class NWG150ViewController: UIViewController, UITextFieldDelegate {
 
     private func loadPrefs() {
         let defaults = UserDefaults.standard
+        // NWT150 分支沿用原 NWG150 的 Bundle ID。旧版会把旧热点写入 UserDefaults，
+        // 因此升级时只迁移仍在使用旧版出厂默认值的安装；用户自定义的配置不动。
+        let migrationKey = "nwg150.nwt150DefaultsMigrated"
+        if !defaults.bool(forKey: migrationKey) {
+            let savedSSID = defaults.string(forKey: "nwg150.ssid")
+            let savedPassword = defaults.string(forKey: "nwg150.password")
+            let isLegacyDefault = savedSSID == WiFiSettingsViewController.legacyDefaultSSID
+                && savedPassword == WiFiSettingsViewController.legacyDefaultPassword
+                && !defaults.bool(forKey: "nwg150.open")
+            if isLegacyDefault {
+                defaults.set(WiFiSettingsViewController.defaultSSID, forKey: "nwg150.ssid")
+                defaults.set(WiFiSettingsViewController.defaultPassword, forKey: "nwg150.password")
+            }
+            defaults.set(true, forKey: migrationKey)
+        }
         if defaults.string(forKey: "nwg150.ssid") == nil {
-            // 首次安装写入 NWG150 车机热点默认值，自动开始无需手填。
+            // 首次安装写入 NWT150 车机热点默认值，自动开始无需手填。
             defaults.set(WiFiSettingsViewController.defaultSSID, forKey: "nwg150.ssid")
             defaults.set(WiFiSettingsViewController.defaultPassword, forKey: "nwg150.password")
             defaults.set(false, forKey: "nwg150.open")

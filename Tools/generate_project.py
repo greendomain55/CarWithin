@@ -105,8 +105,8 @@ common = {
     'OTHER_LDFLAGS': '$(inherited) -lc++',
     'ENABLE_USER_SCRIPT_SANDBOXING': 'NO',
     'SWIFT_EMIT_LOC_STRINGS': 'NO',
-    'MARKETING_VERSION': '1.0',
-    'CURRENT_PROJECT_VERSION': '1',
+    'MARKETING_VERSION': '2.2',
+    'CURRENT_PROJECT_VERSION': '2',
 }
 common.update(local_settings.get('Release', {}).get('buildSettings', {}))
 

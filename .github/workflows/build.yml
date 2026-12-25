@@ -2,7 +2,7 @@ name: build-ipa
 
 on:
   push:
-    branches: [ main, nwg150 ]
+    branches: [ main, nwg150, nwt150 ]
   workflow_dispatch:
 
 jobs:
@@ -37,13 +37,13 @@ jobs:
           mkdir -p build/Payload
           APP=$(find build/source/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
           cp -R "$APP" build/Payload/
-          cd build && zip -qry NWG150-clean-unsigned.ipa Payload
-          ls -lh NWG150-clean-unsigned.ipa
+          cd build && zip -qry NWT150-clean-unsigned.ipa Payload
+          ls -lh NWT150-clean-unsigned.ipa
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NWG150-unsigned-ipa
-          path: build/NWG150-clean-unsigned.ipa
+          name: NWT150-unsigned-ipa
+          path: build/NWT150-clean-unsigned.ipa
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
