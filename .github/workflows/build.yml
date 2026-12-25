@@ -7,7 +7,8 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    # 产物仍是 arm64 iPhone 构建；换用 Intel 编译机避开 arm64 macOS 的排队积压。
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
