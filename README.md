@@ -1,15 +1,16 @@
-# moto骡拉 · NWG150 专版 CarPlay 投屏
+# moto骡拉 · NWF150 专版 CarPlay 投屏
 
-> 把 iPhone 的 CarPlay 投到五羊本田 NWG150 的 7 寸仪表上。
+> 把 iPhone 的 CarPlay 投到五羊本田 NWF150 的 7 寸仪表上。
 > 基于开源项目 [xmz28/CarWithin](https://github.com/xmz28/CarWithin) 的作者源码重新裁剪，
 > 只保留一条链路、去掉所有无关车型与功能，并修复了原版「连上十几秒又断十几秒」的毛病。
 
 ![LICENSE](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![iOS](https://img.shields.io/badge/iOS-16.0%2B-lightgrey)
 
-> **NWT150 分支 v2.2（build 2）**：基于 NWG150 专版 v2.1。打开后的标题改为 `NWT150`，
-> 首次安装的默认热点为 `NWF150-3a0cf1`，密码为 `70a15a82c7`。升级时自动迁移旧版出厂默认值，
-> 自定义热点配置不变。原 `nwg150` 分支不受影响。
+> **NWF150 分支 v2.3（build 3）**：在 NWT150 v2.2 基础上，把打开后的标题、CarPlay 车机名
+> 和 PXC 仪表协议侧的车机名统一为 `NWF150`。默认热点仍为 `NWF150-3a0cf1`，
+> 密码 `70a15a82c7`。升级时自动迁移旧版出厂默认值，自定义热点配置不变。
+> 原 `nwg150`、`nwt150` 分支的历史版本不受影响。
 
 ---
 
@@ -155,6 +156,7 @@ iPhone 本机 CarPlay（iAP2 虚拟配件 → RTSP → H.264 视频）
 | v2.0 | 删除状态行 |
 | v2.1 | 内置默认热点 `DIRECT-go-NWG150-785CF4` / `12345678` |
 | v2.2 (NWT150 分支) | 标题改为 NWT150；默认热点改为 `NWF150-3a0cf1` / `70a15a82c7`；版本 2.2 (2) |
+| v2.3 (NWF150 分支) | 标题、CarPlay 车机名、PXC 仪表协议车机名统一为 NWF150；版本 2.3 (3) |
 
 ---
 

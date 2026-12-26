@@ -2,9 +2,9 @@ import Foundation
 import Darwin
 import Security
 
-/// NWG150 专版接收配置：只保留「iPhone CarPlay → PXC 仪表」需要的字段。
+/// NWF150 专版接收配置：只保留「iPhone CarPlay → PXC 仪表」需要的字段。
 struct ReceiverConfiguration {
-    var name = "NWG150"
+    var name = "NWF150"
     static let discoveryType = "_tds-carkit._tcp."
     var address: String
     var ssid: String
@@ -29,7 +29,7 @@ struct ReceiverConfiguration {
     var viewArea = DisplayViewArea.full
     /// CarPlay 首页车机按钮图标（正方形 PNG ≤192px）；nil 表示不显示。
     var oemIconPNG: Data?
-    var oemIconLabel = "NWG150"
+    var oemIconLabel = "NWF150"
 
     static func wifiIPv4Address() -> String? {
         localIPv4Addresses(interface: "en0").first

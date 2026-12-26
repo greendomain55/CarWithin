@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a dependency-free Xcode project for the NWG150-only build."""
+"""Generate a dependency-free Xcode project for the NWF150-only build."""
 import pathlib, hashlib, json, plistlib, subprocess, re
 
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -105,8 +105,8 @@ common = {
     'OTHER_LDFLAGS': '$(inherited) -lc++',
     'ENABLE_USER_SCRIPT_SANDBOXING': 'NO',
     'SWIFT_EMIT_LOC_STRINGS': 'NO',
-    'MARKETING_VERSION': '2.2',
-    'CURRENT_PROJECT_VERSION': '2',
+    'MARKETING_VERSION': '2.3',
+    'CURRENT_PROJECT_VERSION': '3',
 }
 common.update(local_settings.get('Release', {}).get('buildSettings', {}))
 

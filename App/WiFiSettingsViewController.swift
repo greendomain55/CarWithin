@@ -7,7 +7,7 @@ import Network
 final class WiFiSettingsViewController: UIViewController, UITextFieldDelegate {
     var onSaved: (() -> Void)?
 
-    /// NWT150 车机热点默认值。
+    /// NWF150 车机热点默认值。
     static let defaultSSID = "NWF150-3a0cf1"
     static let defaultPassword = "70a15a82c7"
     /// 仅用于升级时识别仍在使用 NWG150 分支出厂默认值的安装。

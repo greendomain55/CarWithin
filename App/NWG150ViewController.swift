@@ -1,7 +1,7 @@
 import UIKit
 import Network
 
-/// NWG150 专版界面：
+/// NWF150 专版界面：
 /// 主界面只保留「CarPlay 虚拟屏幕 → 启动按钮 → 画面尺寸」；
 /// Wi-Fi 设置（含自动开始开关、Wi-Fi 状态、仪表地址）收进右上角弹窗。
 final class NWG150ViewController: UIViewController, UITextFieldDelegate {
@@ -39,7 +39,7 @@ final class NWG150ViewController: UIViewController, UITextFieldDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "NWT150"
+        title = "NWF150"
         view.backgroundColor = .systemBackground
         navigationController?.navigationBar.prefersLargeTitles = false
         let wifiButton = UIButton(type: .system)
@@ -212,7 +212,7 @@ final class NWG150ViewController: UIViewController, UITextFieldDelegate {
             defaults.set(true, forKey: migrationKey)
         }
         if defaults.string(forKey: "nwg150.ssid") == nil {
-            // 首次安装写入 NWT150 车机热点默认值，自动开始无需手填。
+            // 首次安装写入 NWF150 车机热点默认值，自动开始无需手填。
             defaults.set(WiFiSettingsViewController.defaultSSID, forKey: "nwg150.ssid")
             defaults.set(WiFiSettingsViewController.defaultPassword, forKey: "nwg150.password")
             defaults.set(false, forKey: "nwg150.open")
@@ -298,12 +298,12 @@ final class NWG150ViewController: UIViewController, UITextFieldDelegate {
         let index = min(Self.sizeFrames.count - 1, max(0, sizeControl.selectedSegmentIndex))
         let frame = Self.sizeFrames[index] ?? CfmotoOutput.learnedSize() ?? InstrumentFrameSize(width: 1024, height: 608)
         var config = ReceiverConfiguration(
-            name: "NWG150",
+            name: "NWF150",
             address: localAddress,
             ssid: ssid,
             password: password,
             deviceID: ReceiverConfiguration.persistentDeviceID())
-        // CarPlay「我的车」显示车机名 NWG150；App 列表里的车机按钮 App 显示 moto骡拉。
+        // CarPlay「我的车」显示车机名 NWF150；App 列表里的车机按钮 App 显示 moto骡拉。
         config.oemIconPNG = CarButtonIcon.data
         config.oemIconLabel = "moto骡拉"
         config.wifiChannel = channel
@@ -314,9 +314,9 @@ final class NWG150ViewController: UIViewController, UITextFieldDelegate {
         config.videoCodec = .h264
         config.cfmotoAddress = nil
         config.cfmotoProfile = CfmotoProfile(width: frame.width, height: frame.height, fps: 30,
-                                             bitrate: 3_000_000, label: "NWG150")
+                                             bitrate: 3_000_000, label: "NWF150")
         config.tailingPhoneInfo = TailingPhoneInfo(
-            package: Bundle.main.bundleIdentifier ?? "NWG150",
+            package: Bundle.main.bundleIdentifier ?? "NWF150",
             versionCode: Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0") ?? 0,
             model: "iPhone", systemVersion: ProcessInfo.processInfo.operatingSystemVersionString,
             width: frame.width, height: frame.height, rotation: 1)

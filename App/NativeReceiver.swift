@@ -1,7 +1,7 @@
 import Foundation
 import Network
 
-/// NWG150 专版 CarPlay 接收器。
+/// NWF150 专版 CarPlay 接收器。
 /// 基于作者原版 NativeReceiver 的 RTSP/iAP2 认证与媒体会话逻辑，
 /// 只保留「iPhone CarPlay → PXC 仪表」这一条输出链路：
 /// 浏览器 / CarLife / 九号 / 极核 / 台铃 / 春风多车型 / 蓝牙配网等全部移除。
@@ -39,7 +39,7 @@ final class NativeReceiver {
                 ?? PxcConnection.gateway(for: configuration.address) {
                 let output = profile == .sixInch ? self.cfmoto62 : self.cfmoto5
                 let phone = configuration.tailingPhoneInfo ?? TailingPhoneInfo(
-                    package: Bundle.main.bundleIdentifier ?? "NWG150",
+                    package: Bundle.main.bundleIdentifier ?? "NWF150",
                     versionCode: Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0") ?? 0,
                     model: "iPhone", systemVersion: ProcessInfo.processInfo.operatingSystemVersionString,
                     width: configuration.width, height: configuration.height, rotation: 1)
